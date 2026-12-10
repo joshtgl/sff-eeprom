@@ -1,0 +1,45 @@
+[package]
+name = "sff-eeprom"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Decodes pluggable transceiver EEPROMs (SFF-8472 SFP, SFF-8636 QSFP): identity, digital diagnostics and threshold alarms"
+readme = "README.md"
+keywords = ["sfp", "qsfp", "transceiver", "eeprom", "ethtool"]
+categories = ["hardware-support", "parser-implementations", "network-programming"]
+repository = "https://github.com/joshtgl/sff-eeprom"
+include = ["src/**", "testdata/**", "README.md", "CHANGELOG.md", "LICENSE-*"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[features]
+# `Serialize` on the decoded types.
+serde = ["dep:serde"]
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+unused_results = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+# No panicking constructs outside tests; return errors instead.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+exit = "allow"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+dbg_macro = "deny"
+print_stdout = "deny"
+pedantic = { level = "warn", priority = -1 }

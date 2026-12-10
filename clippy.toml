@@ -1,0 +1,8 @@
+# Tests may unwrap and index; production code may not (see [lints] in Cargo.toml).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+
+# Product names, not code; ".." keeps clippy's defaults.
+doc-valid-idents = ["RustSec", ".."]
