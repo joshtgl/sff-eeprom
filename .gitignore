@@ -1,0 +1,26 @@
+# Cargo
+/target
+**/*.rs.bk
+
+# Nix
+/result
+/result-*
+.direnv/
+
+# Coverage and profiling
+*.profraw
+*.profdata
+/lcov.info
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+
+# Operating systems
+.DS_Store
+Thumbs.db
